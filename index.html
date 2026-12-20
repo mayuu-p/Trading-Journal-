@@ -265,8 +265,8 @@ For more information, see https://radix-ui.com/primitives/docs/components/${t.do
   try{
     const result=await api("/api/auth/signup",{method:"POST",body:JSON.stringify({name:o,email:i,password:l})});
     sessionStorage.setItem("tj_api_token",result.token);
-    const [me,trades]=await Promise.all([api("/api/me"),api("/api/trades")]);
-    t(!0);s(me.name||o);a(me.email||i);h(Array.isArray(trades)?trades:[]);I(me.currency||Ut);O(me.profileImage||"");
+    const data=await api("/api/bootstrap");const me=data.user||{};
+    t(!0);s(me.name||o);a(me.email||i);h(Array.isArray(data.trades)?data.trades:[]);I(me.currency||Ut);O(me.profileImage||"");
     if(v){localStorage.setItem("savedEmail",me.email||i);localStorage.setItem("savedName",me.name||o)}
     x({});
   }catch(error){sessionStorage.removeItem("tj_api_token");x({email:error.message})}
